@@ -1,0 +1,7 @@
+fastapi>=0.115.0
+uvicorn>=0.32.0
+numpy>=2.1.0
+scipy>=1.14.0
+python-multipart>=0.0.12
+# Optional for full STEP B-Rep surface tessellation on Windows 11:
+# cadquery-ocp>=7.7.2
