@@ -41,7 +41,7 @@ export function DashboardView({
   return (
     <div className="p-6 space-y-6 max-w-[1440px] mx-auto">
       {/* Header strip */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#242B38] pb-5">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#303B47] pb-5">
         <div>
           <div className="flex items-center gap-2 text-xs text-slate-400">
             <span>{project.assemblyCode}</span>
@@ -60,14 +60,14 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onNavigate('workspace')}
-            className="px-4 py-2 text-xs font-medium rounded border border-[#2D3748] bg-[#12161F] text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors whitespace-nowrap"
+            className="px-4 py-2 text-xs font-medium rounded border border-[#303B47] bg-[#1B222A] text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors whitespace-nowrap"
           >
             Open 3D Workspace
           </button>
           <button
             type="button"
             onClick={onRunMonteCarlo}
-            className="px-4 py-2 text-xs font-semibold rounded bg-cyan-600 text-white hover:bg-cyan-500 transition-colors whitespace-nowrap"
+            className="px-4 py-2 text-xs font-semibold rounded bg-[#00B8A9] text-[#071A19] hover:bg-[#00A697] transition-colors whitespace-nowrap"
           >
             Run Monte Carlo ({project.monteCarloConfig.iterations.toLocaleString()})
           </button>
@@ -76,7 +76,7 @@ export function DashboardView({
 
       {/* Primary KPI Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-4">
           <div className="text-xs text-slate-400">Components Analysed</div>
           <div className="font-mono-tabular text-2xl font-semibold text-slate-100 mt-1">
             {project.components.length}
@@ -86,7 +86,7 @@ export function DashboardView({
           </div>
         </div>
 
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-4">
           <div className="text-xs text-slate-400">Tolerance Dimensions</div>
           <div className="font-mono-tabular text-2xl font-semibold text-slate-100 mt-1">
             {project.dimensions.length}
@@ -96,7 +96,7 @@ export function DashboardView({
           </div>
         </div>
 
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-4">
           <div className="text-xs text-slate-400">Worst-Case Stack</div>
           <div className="font-mono-tabular text-xl font-semibold text-slate-100 mt-1">
             ±{formatDimension(stackUp.worstCaseVariation, unit)} {unit}
@@ -106,7 +106,7 @@ export function DashboardView({
           </div>
         </div>
 
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-4">
           <div className="text-xs text-slate-400">RSS Stack ({project.sigmaLevel}σ)</div>
           <div className="font-mono-tabular text-xl font-semibold text-cyan-400 mt-1">
             ±{formatDimension(stackUp.rssVariation, unit)} {unit}
@@ -116,7 +116,7 @@ export function DashboardView({
           </div>
         </div>
 
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-4">
           <div className="text-xs text-slate-400">Simulated Yield</div>
           <div
             className={`font-mono-tabular text-2xl font-semibold mt-1 ${
@@ -134,7 +134,7 @@ export function DashboardView({
           </div>
         </div>
 
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-4">
           <div className="text-xs text-slate-400">Fit Condition</div>
           {clearanceFit.available ? (
             <>
@@ -164,7 +164,7 @@ export function DashboardView({
       </div>
 
       {/* Analysis Warnings & Status */}
-      <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-4 space-y-2.5">
+      <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-4 space-y-2.5">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-slate-200">Engineering Diagnostics &amp; Warnings</h2>
           <span
@@ -204,7 +204,7 @@ export function DashboardView({
 
       {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h3 className="text-sm font-semibold text-slate-100">Monte Carlo Stack Distribution</h3>
@@ -229,7 +229,7 @@ export function DashboardView({
           />
         </div>
 
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h3 className="text-sm font-semibold text-slate-100">
@@ -254,7 +254,7 @@ export function DashboardView({
 
       {/* Nominal vs Bandwidth + Fit Summary */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-[#12161F] border border-[#242B38] rounded-lg p-5">
+        <div className="lg:col-span-2 bg-[#1B222A] border border-[#303B47] rounded-lg p-5">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h3 className="text-sm font-semibold text-slate-100">Tolerance Band Width by Feature</h3>
@@ -274,7 +274,7 @@ export function DashboardView({
           <NominalVsVariationChart dimensions={project.dimensions} unit={unit} />
         </div>
 
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5 flex flex-col justify-between">
           <div>
             <h3 className="text-sm font-semibold text-slate-100">Assembly Fit Summary</h3>
             <p className="text-xs text-slate-400 mt-1">
@@ -283,7 +283,7 @@ export function DashboardView({
                 : 'No functional specification window enabled.'}
             </p>
 
-            <div className="mt-4 space-y-3 text-xs border-t border-[#242B38] pt-4">
+            <div className="mt-4 space-y-3 text-xs border-t border-[#303B47] pt-4">
               <div className="flex justify-between">
                 <span className="text-slate-400">Nominal Stack</span>
                 <span className="font-mono-tabular text-slate-100">
@@ -327,7 +327,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onNavigate('results_reports')}
-            className="mt-6 w-full py-2 px-4 text-xs font-medium rounded border border-[#2D3748] bg-[#181D27] text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors"
+            className="mt-6 w-full py-2 px-4 text-xs font-medium rounded border border-[#303B47] bg-[#181D27] text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors"
           >
             Generate Engineering Report (PDF)
           </button>

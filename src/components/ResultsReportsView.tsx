@@ -63,7 +63,7 @@ export function ResultsReportsView({
 
   return (
     <div className="p-6 space-y-6 max-w-[1440px] mx-auto">
-      <div className="border-b border-[#242B38] pb-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="border-b border-[#303B47] pb-4 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-semibold text-slate-100">
             Engineering Results &amp; Documentation Export
@@ -77,7 +77,7 @@ export function ResultsReportsView({
           <button
             type="button"
             onClick={handleExportJson}
-            className="px-4 py-2 text-xs font-medium rounded border border-[#2D3748] bg-[#12161F] text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors inline-flex items-center gap-2 whitespace-nowrap"
+            className="px-4 py-2 text-xs font-medium rounded border border-[#303B47] bg-[#1B222A] text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors inline-flex items-center gap-2 whitespace-nowrap"
           >
             <FileSpreadsheet className="w-4 h-4" />
             <span>Export JSON Data</span>
@@ -86,7 +86,7 @@ export function ResultsReportsView({
           <button
             type="button"
             onClick={handleExportPdf}
-            className="px-5 py-2.5 text-xs font-semibold rounded bg-cyan-600 text-white hover:bg-cyan-500 transition-colors inline-flex items-center gap-2 whitespace-nowrap"
+            className="px-5 py-2.5 text-xs font-semibold rounded bg-[#00B8A9] text-[#071A19] hover:bg-[#00A697] transition-colors inline-flex items-center gap-2 whitespace-nowrap"
           >
             <Download className="w-4 h-4" />
             <span>Export PDF Report</span>
@@ -103,7 +103,7 @@ export function ResultsReportsView({
 
       {/* Report Contents Checklist & Executive Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5 space-y-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5 space-y-4">
           <h2 className="text-sm font-semibold text-slate-100">PDF Report Dossier Structure</h2>
           <ol className="space-y-1.5 text-xs text-slate-300 list-decimal list-inside">
             <li>Project Information &amp; Assembly Metadata</li>
@@ -120,9 +120,9 @@ export function ResultsReportsView({
           </ol>
         </div>
 
-        <div className="lg:col-span-2 bg-[#12161F] border border-[#242B38] rounded-lg p-5 space-y-4">
+        <div className="lg:col-span-2 bg-[#1B222A] border border-[#303B47] rounded-lg p-5 space-y-4">
           <h2 className="text-sm font-semibold text-slate-100">Executive Analysis Summary</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs border-b border-[#242B38] pb-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs border-b border-[#303B47] pb-4">
             <div>
               <div className="text-slate-400">Nominal Stack</div>
               <div className="font-mono-tabular text-base font-semibold text-slate-100 mt-0.5">

@@ -140,7 +140,7 @@ export function ToleranceAnalysisView({
 
   return (
     <div className="p-6 space-y-6 max-w-[1440px] mx-auto">
-      <div className="border-b border-[#242B38] pb-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="border-b border-[#303B47] pb-4 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-semibold text-slate-100">
             Dimension &amp; Tolerance Management
@@ -158,7 +158,7 @@ export function ToleranceAnalysisView({
             id="unit-select-ta"
             value={unit}
             onChange={(e) => onChangeUnit(e.target.value as LengthUnit)}
-            className="px-3 py-1.5 text-xs font-mono-tabular rounded bg-[#12161F] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+            className="px-3 py-1.5 text-xs font-mono-tabular rounded bg-[#1B222A] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
           >
             <option value="mm">mm (Millimetres)</option>
             <option value="cm">cm (Centimetres)</option>
@@ -170,7 +170,7 @@ export function ToleranceAnalysisView({
       {/* Add / Edit Dimension Form */}
       <form
         onSubmit={handleSubmit}
-        className="bg-[#12161F] border border-[#242B38] rounded-lg p-5 space-y-4"
+        className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5 space-y-4"
       >
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-slate-100">
@@ -205,7 +205,7 @@ export function ToleranceAnalysisView({
               id="dim-comp"
               value={componentId}
               onChange={(e) => setComponentId(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+              className="w-full px-3 py-2 text-xs rounded bg-[#111418] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
             >
               {project.components.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -225,7 +225,7 @@ export function ToleranceAnalysisView({
               value={featureName}
               onChange={(e) => setFeatureName(e.target.value)}
               placeholder="e.g., Shoulder Length"
-              className="w-full px-3 py-2 text-xs rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+              className="w-full px-3 py-2 text-xs rounded bg-[#111418] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
             />
           </div>
 
@@ -239,7 +239,7 @@ export function ToleranceAnalysisView({
               step="any"
               value={nominal}
               onChange={(e) => setNominal(e.target.value)}
-              className="w-full px-3 py-2 text-xs font-mono-tabular rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+              className="w-full px-3 py-2 text-xs font-mono-tabular rounded bg-[#111418] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
             />
           </div>
 
@@ -251,7 +251,7 @@ export function ToleranceAnalysisView({
               id="dim-tol-type"
               value={toleranceType}
               onChange={(e) => handleTypeChange(e.target.value as ToleranceType)}
-              className="w-full px-3 py-2 text-xs rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+              className="w-full px-3 py-2 text-xs rounded bg-[#111418] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
             >
               <option value="bilateral">Bilateral (± / asymmetric)</option>
               <option value="unilateral_plus">Unilateral (+tol / 0)</option>
@@ -272,7 +272,7 @@ export function ToleranceAnalysisView({
               disabled={toleranceType === 'unilateral_minus'}
               value={toleranceType === 'unilateral_minus' ? '0' : upperTol}
               onChange={(e) => setUpperTol(e.target.value)}
-              className="w-full px-3 py-2 text-xs font-mono-tabular rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 disabled:opacity-50 focus:outline-none focus:border-cyan-500"
+              className="w-full px-3 py-2 text-xs font-mono-tabular rounded bg-[#111418] border border-[#303B47] text-slate-100 disabled:opacity-50 focus:outline-none focus:border-cyan-500"
             />
           </div>
 
@@ -287,7 +287,7 @@ export function ToleranceAnalysisView({
               disabled={toleranceType === 'unilateral_plus'}
               value={toleranceType === 'unilateral_plus' ? '0' : lowerTol}
               onChange={(e) => setLowerTol(e.target.value)}
-              className="w-full px-3 py-2 text-xs font-mono-tabular rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 disabled:opacity-50 focus:outline-none focus:border-cyan-500"
+              className="w-full px-3 py-2 text-xs font-mono-tabular rounded bg-[#111418] border border-[#303B47] text-slate-100 disabled:opacity-50 focus:outline-none focus:border-cyan-500"
             />
           </div>
 
@@ -299,7 +299,7 @@ export function ToleranceAnalysisView({
               id="dim-dir"
               value={direction}
               onChange={(e) => setDirection(Number(e.target.value) as 1 | -1)}
-              className="w-full px-3 py-2 text-xs rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+              className="w-full px-3 py-2 text-xs rounded bg-[#111418] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
             >
               <option value={1}>+1 (Positive / Opening)</option>
               <option value={-1}>-1 (Negative / Closing)</option>
@@ -314,7 +314,7 @@ export function ToleranceAnalysisView({
               id="dim-dist"
               value={distribution}
               onChange={(e) => setDistribution(e.target.value as DistributionType)}
-              className="w-full px-3 py-2 text-xs rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+              className="w-full px-3 py-2 text-xs rounded bg-[#111418] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
             >
               <option value="normal">Normal (Gaussian)</option>
               <option value="uniform">Uniform (Rectangular)</option>
@@ -329,7 +329,7 @@ export function ToleranceAnalysisView({
               id="dim-fit-role"
               value={fitRole}
               onChange={(e) => setFitRole(e.target.value as 'none' | 'hole' | 'shaft')}
-              className="w-full px-3 py-2 text-xs rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+              className="w-full px-3 py-2 text-xs rounded bg-[#111418] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
             >
               <option value="none">None (Stack Only)</option>
               <option value="hole">Hole (Internal Bore)</option>
@@ -350,7 +350,7 @@ export function ToleranceAnalysisView({
 
             <button
               type="submit"
-              className="flex-1 py-2 px-3 rounded bg-cyan-600 text-white text-xs font-semibold hover:bg-cyan-500 transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+              className="flex-1 py-2 px-3 rounded-[6px] bg-[#00B8A9] text-[#071A19] text-xs font-semibold hover:bg-[#00A697] transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
             >
               {editingId ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
               <span>{editingId ? 'Save' : 'Add Dimension'}</span>
@@ -360,7 +360,7 @@ export function ToleranceAnalysisView({
       </form>
 
       {/* Engineering Tolerance Table */}
-      <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5">
+      <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-sm font-semibold text-slate-100">
             Engineering Tolerance Schedule ({project.dimensions.length})
@@ -369,14 +369,14 @@ export function ToleranceAnalysisView({
         </div>
 
         {project.dimensions.length === 0 ? (
-          <div className="py-10 text-center text-xs text-slate-400 border border-dashed border-[#242B38] rounded">
+          <div className="py-10 text-center text-xs text-slate-400 border border-dashed border-[#303B47] rounded">
             No dimensional tolerances defined yet. Use the form above to add nominal dimensions and tolerance bounds.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#242B38] text-slate-400">
+                <tr className="border-b border-[#303B47] text-slate-400">
                   <th className="py-2.5 pr-4 font-medium">Component</th>
                   <th className="py-2.5 pr-4 font-medium">Feature</th>
                   <th className="py-2.5 pr-4 font-medium text-right">Nominal Dimension</th>
@@ -388,7 +388,7 @@ export function ToleranceAnalysisView({
                   <th className="py-2.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1C222E]">
+              <tbody className="divide-y divide-[#222B35]">
                 {project.dimensions.map((dim) => {
                   const lim = computeDimensionLimits(dim);
                   return (

@@ -608,8 +608,8 @@ export const CadViewport3D = forwardRef<CadViewportHandle, CadViewport3DProps>(f
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b0e14);
-    scene.fog = new THREE.FogExp2(0x0b0e14, 0.0022);
+    scene.background = new THREE.Color(0x111418);
+    scene.fog = new THREE.FogExp2(0x111418, 0.0022);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -646,7 +646,7 @@ export const CadViewport3D = forwardRef<CadViewportHandle, CadViewport3DProps>(f
     scene.add(rimLight);
 
     // Precision CAD grid & origin axes
-    const grid = new THREE.GridHelper(240, 24, 0x263248, 0x161d29);
+    const grid = new THREE.GridHelper(240, 24, 0x303b47, 0x1b222a);
     grid.position.y = -42;
     scene.add(grid);
 
@@ -860,11 +860,11 @@ export const CadViewport3D = forwardRef<CadViewportHandle, CadViewport3DProps>(f
           const compContribs = su.contributions.filter((c) => c.componentName === comp.name);
           const totalShare = compContribs.reduce((s, c) => s + c.rssVarianceSharePct, 0);
           if (cf.available && cf.classification === 'Interference Fit') {
-            statusColor = new THREE.Color('#ef4444');
+            statusColor = new THREE.Color('#E05252');
           } else if (totalShare >= 35) {
-            statusColor = new THREE.Color('#f59e0b');
+            statusColor = new THREE.Color('#E5A63B');
           } else if (compContribs.length > 0) {
-            statusColor = new THREE.Color('#10b981');
+            statusColor = new THREE.Color('#36B37E');
           } else {
             statusColor = new THREE.Color('#475569');
           }
@@ -1080,7 +1080,7 @@ export const CadViewport3D = forwardRef<CadViewportHandle, CadViewport3DProps>(f
 
   return (
     <div
-      className={`relative w-full overflow-hidden bg-[#0B0E14] border border-[#242B38] rounded-lg ${
+      className={`relative w-full overflow-hidden bg-[#111418] border border-[#303B47] rounded-lg ${
         compact ? 'h-[360px]' : 'h-full min-h-[480px]'
       }`}
       data-testid="cad-3d-viewport"
@@ -1090,7 +1090,7 @@ export const CadViewport3D = forwardRef<CadViewportHandle, CadViewport3DProps>(f
 
       {/* WebGL Error fallback */}
       {webglError && (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#0B0E14]/95 p-6 text-center">
+        <div className="absolute inset-0 flex items-center justify-center bg-[#111418]/95 p-6 text-center">
           <div className="max-w-md space-y-2">
             <p className="text-sm font-semibold text-slate-200">3D Viewport Unavailable</p>
             <p className="text-xs text-slate-400">{webglError}</p>
@@ -1113,7 +1113,7 @@ export const CadViewport3D = forwardRef<CadViewportHandle, CadViewport3DProps>(f
                   style={{
                     transform: `translate(${Math.round(lbl.x)}px, ${Math.round(lbl.y)}px) translate(-50%, -100%)`,
                   }}
-                  className="absolute top-0 left-0 bg-[#12161F]/90 border border-[#2D3748] rounded px-2 py-1 text-[11px] shadow-md"
+                  className="absolute top-0 left-0 bg-[#1B222A]/90 border border-[#303B47] rounded px-2 py-1 text-[11px] shadow-md"
                 >
                   <div className="flex items-center gap-1.5 font-mono-tabular font-semibold text-slate-100 whitespace-nowrap">
                     <span className={lbl.direction === 1 ? 'text-cyan-400' : 'text-amber-400'}>
@@ -1130,7 +1130,7 @@ export const CadViewport3D = forwardRef<CadViewportHandle, CadViewport3DProps>(f
       )}
 
       {/* Minimal Top-Left Viewport Info */}
-      <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-3 text-[11px] text-slate-400 bg-[#12161F]/90 border border-[#242B38] rounded px-2.5 py-1.5">
+      <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-3 text-[11px] text-slate-400 bg-[#1B222A]/90 border border-[#303B47] rounded px-2.5 py-1.5">
         <span className="font-semibold text-slate-200">3D Assembly Viewport</span>
         <span aria-hidden="true">·</span>
         <span className="font-mono-tabular">
@@ -1146,23 +1146,23 @@ export const CadViewport3D = forwardRef<CadViewportHandle, CadViewport3DProps>(f
           type="button"
           onClick={() => setDockCollapsed((v) => !v)}
           aria-label={dockCollapsed ? 'Show 3D viewport controls' : 'Hide 3D viewport controls'}
-          className="mb-1 flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#12161F]/95 border border-[#242B38] text-[11px] font-medium text-slate-300 hover:text-cyan-300 hover:border-cyan-500/40 transition-colors whitespace-nowrap"
+          className="mb-1 flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#1B222A]/95 border border-[#303B47] text-[11px] font-medium text-slate-300 hover:text-cyan-300 hover:border-cyan-500/40 transition-colors whitespace-nowrap"
         >
           {dockCollapsed ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           <span>{dockCollapsed ? 'Show Controls' : 'Hide Controls'}</span>
         </button>
 
         {!dockCollapsed && (
-          <div className="flex flex-wrap items-center justify-center gap-3 px-3 py-2 rounded-lg bg-[#12161F]/95 border border-[#242B38] shadow-xl">
+          <div className="flex flex-wrap items-center justify-center gap-3 px-3 py-2 rounded-lg bg-[#1B222A]/95 border border-[#303B47] shadow-xl">
             {/* Camera Presets */}
-            <div className="flex items-center gap-1 pr-2 border-r border-[#242B38]">
+            <div className="flex items-center gap-1 pr-2 border-r border-[#303B47]">
               <Compass className="w-3.5 h-3.5 text-slate-400 mr-1" />
               {(['iso', 'front', 'top', 'right'] as const).map((preset) => (
                 <button
                   key={preset}
                   type="button"
                   onClick={() => sceneApiRef.current?.setCameraPreset(preset)}
-                  className="px-2 py-1 text-[11px] font-medium uppercase rounded text-slate-300 hover:bg-[#1E2634] hover:text-cyan-300 transition-colors whitespace-nowrap"
+                  className="px-2 py-1 text-[11px] font-medium uppercase rounded text-slate-300 hover:bg-[#222B35] hover:text-cyan-300 transition-colors whitespace-nowrap"
                 >
                   {preset}
                 </button>
@@ -1172,14 +1172,14 @@ export const CadViewport3D = forwardRef<CadViewportHandle, CadViewport3DProps>(f
                 onClick={() => sceneApiRef.current?.rebuildScene()}
                 title="Fit assembly in view"
                 aria-label="Fit assembly in view"
-                className="p-1 rounded text-slate-300 hover:bg-[#1E2634] hover:text-cyan-300 transition-colors"
+                className="p-1 rounded text-slate-300 hover:bg-[#222B35] hover:text-cyan-300 transition-colors"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {/* Exploded View Slider */}
-            <div className="flex items-center gap-2 pr-2 border-r border-[#242B38]">
+            <div className="flex items-center gap-2 pr-2 border-r border-[#303B47]">
               <Layers className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
               <label htmlFor="explode-slider" className="text-[11px] text-slate-300 whitespace-nowrap">
                 Explode
@@ -1233,7 +1233,7 @@ export const CadViewport3D = forwardRef<CadViewportHandle, CadViewport3DProps>(f
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-medium transition-colors whitespace-nowrap ${
                   colorMode === 'status'
                     ? 'bg-blue-500/15 text-blue-300 border border-blue-500/30'
-                    : 'text-slate-300 hover:text-slate-100 border border-[#242B38]'
+                    : 'text-slate-300 hover:text-slate-100 border border-[#303B47]'
                 }`}
               >
                 <Palette className="w-3.5 h-3.5" />

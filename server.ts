@@ -8,7 +8,48 @@ import { SAMPLE_PROJECTS } from './src/data/sampleProjects';
 import { calculateClearanceFit, calculateStackUp } from './src/engine/toleranceMath';
 import { runMonteCarloSimulation } from './src/engine/monteCarlo';
 import { parseCadFile } from './src/engine/cadParser';
-import type { EngineeringProject, MonteCarloConfig, SpecLimits, ToleranceDimension } from './src/types/engineering';
+import type {
+  CadImportSummary,
+  EngineeringProject,
+  MonteCarloConfig,
+  SpecLimits,
+  ToleranceDimension,
+} from './src/types/engineering';
+
+const MAX_CAD_FILE_BYTES = 50 * 1024 * 1024;
+const OPENCASCADE_TIMEOUT_MS = 120_000;
+
+const BLOCKED_METADATA_HOSTS = new Set([
+  '169.254.169.254',
+  'metadata.google.internal',
+  'metadata.goog',
+]);
+
+function validateOpenCascadeEndpoint(rawUrl: string): URL | null {
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return null;
+    }
+    const hostname = parsed.hostname.toLowerCase();
+    if (!hostname || BLOCKED_METADATA_HOSTS.has(hostname)) {
+      return null;
+    }
+    // Reject credentials embedded in URL
+    if (parsed.username || parsed.password) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function buildTessellateUrl(baseUrl: URL): string {
+  const normalizedPath = baseUrl.pathname.replace(/\/+$/, '');
+  const target = new URL(`${normalizedPath}/step/tessellate`, baseUrl.origin);
+  return target.toString();
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -73,10 +114,21 @@ if (countRow.cnt === 0) {
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '30mb' }));
+  const standardJson = express.json({ limit: '10mb' });
+  const cadUploadJson = express.json({ limit: '70mb' });
+  app.use((req, res, next) => {
+    if (req.path === '/api/cad/import') {
+      cadUploadJson(req, res, next);
+      return;
+    }
+    standardJson(req, res, next);
+  });
 
   // Health & engine capabilities endpoint
   app.get('/api/health', (_req, res) => {
+    const validOcUrl = process.env.OPENCASCADE_URL
+      ? Boolean(validateOpenCascadeEndpoint(process.env.OPENCASCADE_URL))
+      : false;
     res.json({
       status: 'ok',
       engine: 'TOLERANCE X Computational Core',
@@ -84,8 +136,8 @@ async function startServer() {
       cadParsers: {
         stl: 'native-binary-ascii',
         obj: 'native-wavefront',
-        step: 'iso-10303-21-part21-metadata',
-        openCascadeBrepService: process.env.OPENCASCADE_URL || null,
+        step: validOcUrl ? 'opencascade-brep-with-part21-fallback' : 'iso-10303-21-part21-metadata',
+        openCascadeConfigured: validOcUrl,
       },
     });
   });
@@ -216,7 +268,7 @@ async function startServer() {
   });
 
   // CAD File Import & Geometry Parsing endpoint (accepts base64 JSON payload)
-  app.post('/api/cad/import', (req, res) => {
+  app.post('/api/cad/import', async (req, res) => {
     try {
       const { filename, contentBase64, projectId } = req.body as {
         filename: string;
@@ -227,12 +279,123 @@ async function startServer() {
         res.status(400).json({ error: 'filename and contentBase64 are required.' });
         return;
       }
+
+      // Guard decoded payload size before allocating full Buffer (base64 expands by ~4/3)
+      const estimatedBytes = Math.floor((contentBase64.length * 3) / 4);
+      if (estimatedBytes > MAX_CAD_FILE_BYTES) {
+        res.status(413).json({ error: 'CAD file exceeds 50 MB limit.' });
+        return;
+      }
+
       const safeName = path.basename(filename);
       const nodeBuf = Buffer.from(contentBase64, 'base64');
-      const arrayBuf = nodeBuf.buffer.slice(nodeBuf.byteOffset, nodeBuf.byteOffset + nodeBuf.byteLength);
-      const parsed = parseCadFile(safeName, arrayBuf);
+      if (nodeBuf.byteLength === 0) {
+        res.status(400).json({ error: 'Uploaded CAD file is empty.' });
+        return;
+      }
+      if (nodeBuf.byteLength > MAX_CAD_FILE_BYTES) {
+        res.status(413).json({ error: 'CAD file exceeds 50 MB limit.' });
+        return;
+      }
 
-      if (projectId) {
+      type CadImportResponse = {
+        summary: CadImportSummary;
+        meshes: Array<{
+          name: string;
+          boundingSize: { x: number; y: number; z: number };
+          positions: number[];
+          normals?: number[];
+        }>;
+      };
+
+      const isStepFile = /\.(step|stp)$/i.test(safeName);
+      const rawOcUrl = process.env.OPENCASCADE_URL;
+      let ocWarning: string | null = null;
+      let resultPayload: CadImportResponse | null = null;
+
+      if (isStepFile && rawOcUrl && rawOcUrl.trim()) {
+        const validatedBase = validateOpenCascadeEndpoint(rawOcUrl);
+        if (!validatedBase) {
+          ocWarning =
+            'Configured Open CASCADE service URL is invalid or disallowed; fell back to ISO-10303-21 Part 21 envelope parsing.';
+        } else {
+          try {
+            const form = new FormData();
+            form.append(
+              'file',
+              new Blob([new Uint8Array(nodeBuf)], { type: 'application/octet-stream' }),
+              safeName,
+            );
+            const targetUrl = buildTessellateUrl(validatedBase);
+            const ocRes = await fetch(targetUrl, {
+              method: 'POST',
+              body: form,
+              signal: AbortSignal.timeout(OPENCASCADE_TIMEOUT_MS),
+            });
+
+            if (ocRes.ok) {
+              const ocData = (await ocRes.json()) as Partial<CadImportResponse>;
+              if (
+                !ocData.summary ||
+                !Array.isArray(ocData.meshes) ||
+                ocData.meshes.length === 0
+              ) {
+                ocWarning =
+                  'Open CASCADE engine returned invalid or empty geometry; fell back to ISO-10303-21 Part 21 envelope parsing.';
+              } else {
+                resultPayload = {
+                  summary: ocData.summary,
+                  meshes: ocData.meshes,
+                };
+              }
+            } else if (ocRes.status === 400 || ocRes.status === 413 || ocRes.status === 422) {
+              // Propagate real client validation errors directly instead of masking them
+              const errBody = (await ocRes.json().catch(() => ({}))) as { detail?: unknown; error?: unknown };
+              const msg =
+                (typeof errBody.detail === 'string' && errBody.detail) ||
+                (typeof errBody.error === 'string' && errBody.error) ||
+                'STEP geometry rejected by Open CASCADE engine.';
+              res.status(ocRes.status).json({ error: msg });
+              return;
+            } else {
+              // Service unavailable / OCP missing (501/502/503/504) -> fall back cleanly
+              ocWarning = `Open CASCADE service returned HTTP ${ocRes.status}; fell back to ISO-10303-21 Part 21 envelope parsing.`;
+            }
+          } catch (ocErr) {
+            console.error('Open CASCADE proxy error:', ocErr);
+            ocWarning =
+              'Open CASCADE service was unreachable or timed out; fell back to ISO-10303-21 Part 21 envelope parsing.';
+          }
+        }
+      }
+
+      if (!resultPayload) {
+        const arrayBuf = nodeBuf.buffer.slice(nodeBuf.byteOffset, nodeBuf.byteOffset + nodeBuf.byteLength);
+        const localParsed = parseCadFile(safeName, arrayBuf);
+        if (ocWarning) {
+          localParsed.summary.warnings = [ocWarning, ...localParsed.summary.warnings];
+        }
+        resultPayload = {
+          summary: localParsed.summary,
+          meshes: localParsed.meshes.map((m) => ({
+            name: m.name,
+            boundingSize: m.boundingSize,
+            positions: Array.from(m.positions),
+            normals: m.normals ? Array.from(m.normals) : undefined,
+          })),
+        };
+      }
+
+      if (
+        !resultPayload.summary ||
+        !Array.isArray(resultPayload.meshes) ||
+        resultPayload.meshes.length === 0
+      ) {
+        res.status(502).json({ error: 'CAD engine returned invalid geometry.' });
+        return;
+      }
+
+      if (projectId && typeof projectId === 'string') {
         const uploadId = `cad-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
         db.prepare(`
           INSERT INTO cad_uploads (id, project_id, filename, format, summary_json, created_at)
@@ -241,23 +404,16 @@ async function startServer() {
           uploadId,
           projectId,
           safeName,
-          parsed.summary.format,
-          JSON.stringify(parsed.summary),
+          resultPayload.summary.format || 'STEP',
+          JSON.stringify(resultPayload.summary),
           new Date().toISOString(),
         );
       }
 
-      res.json({
-        summary: parsed.summary,
-        meshes: parsed.meshes.map((m) => ({
-          name: m.name,
-          boundingSize: m.boundingSize,
-          positions: Array.from(m.positions),
-          normals: m.normals ? Array.from(m.normals) : undefined,
-        })),
-      });
+      res.json(resultPayload);
     } catch (err) {
-      res.status(400).json({ error: err instanceof Error ? err.message : 'CAD parsing failed' });
+      console.error('CAD import error:', err);
+      res.status(400).json({ error: err instanceof Error ? err.message : 'CAD import failed.' });
     }
   });
 

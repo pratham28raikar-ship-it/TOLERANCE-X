@@ -19,7 +19,7 @@ import {
   createSampleStepText,
   parseCadFile,
 } from '../engine/cadParser';
-import { importCadFileToServer, type ImportedMeshPayload } from '../services/api';
+import { ApiError, importCadFileToServer, type ImportedMeshPayload } from '../services/api';
 
 interface CadImportViewProps {
   project: EngineeringProject;
@@ -62,7 +62,12 @@ export function CadImportView({
         const remote = await importCadFileToServer(filename, buffer, project.id);
         summary = remote.summary;
         meshes = remote.meshes;
-      } catch {
+      } catch (remoteErr) {
+        const status = remoteErr instanceof ApiError ? remoteErr.status : undefined;
+        // Surface real validation errors (400/413/422) instead of masking them with local fallback
+        if (status === 400 || status === 413 || status === 422) {
+          throw remoteErr;
+        }
         const local = parseCadFile(filename, buffer);
         summary = local.summary;
         meshes = local.meshes.map((m) => ({
@@ -93,7 +98,10 @@ export function CadImportView({
           color: palette[idx % palette.length],
           metalness: 0.65,
           roughness: 0.35,
-          shapeType: summary.format === 'STEP' ? 'step_wireframe' : 'imported_mesh',
+          shapeType:
+            summary.format === 'STEP' && summary.geometryType !== 'step_brep'
+              ? 'step_wireframe'
+              : 'imported_mesh',
           dimensions: {
             width: c.boundingSize.x,
             height: c.boundingSize.y,
@@ -169,7 +177,7 @@ export function CadImportView({
 
   return (
     <div className="p-6 space-y-6 max-w-[1280px] mx-auto">
-      <div className="border-b border-[#242B38] pb-4 flex flex-wrap items-start justify-between gap-4">
+      <div className="border-b border-[#303B47] pb-4 flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-semibold text-slate-100">
             CAD Geometry Import Pipeline
@@ -184,7 +192,7 @@ export function CadImportView({
             type="button"
             onClick={handleTestSampleStl}
             disabled={loading}
-            className="px-3 py-2 text-xs font-medium rounded border border-[#2D3748] bg-[#12161F] text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors whitespace-nowrap"
+            className="px-3 py-2 text-xs font-medium rounded border border-[#303B47] bg-[#1B222A] text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors whitespace-nowrap"
           >
             Load Sample .STL Mesh
           </button>
@@ -192,7 +200,7 @@ export function CadImportView({
             type="button"
             onClick={handleTestSampleStep}
             disabled={loading}
-            className="px-3 py-2 text-xs font-medium rounded border border-[#2D3748] bg-[#12161F] text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors whitespace-nowrap"
+            className="px-3 py-2 text-xs font-medium rounded border border-[#303B47] bg-[#1B222A] text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors whitespace-nowrap"
           >
             Load Sample .STEP Assembly
           </button>
@@ -203,7 +211,7 @@ export function CadImportView({
       <div
         onDragOver={(e) => e.preventDefault()}
         onDrop={handleDrop}
-        className="bg-[#12161F] border-2 border-dashed border-[#2D3748] hover:border-cyan-500/60 rounded-lg p-8 text-center transition-colors"
+        className="bg-[#1B222A] border-2 border-dashed border-[#303B47] hover:border-cyan-500/60 rounded-lg p-8 text-center transition-colors"
       >
         <FileUp className="w-8 h-8 text-cyan-400 mx-auto mb-3" />
         <h2 className="text-base font-semibold text-slate-100">
@@ -230,7 +238,7 @@ export function CadImportView({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={loading}
-            className="px-5 py-2.5 text-xs font-semibold rounded bg-cyan-600 text-white hover:bg-cyan-500 disabled:opacity-50 transition-colors"
+            className="px-5 py-2.5 text-xs font-semibold rounded bg-[#00B8A9] text-[#071A19] hover:bg-[#00A697] disabled:opacity-50 transition-colors"
           >
             {loading ? 'Parsing Geometry…' : 'Select CAD File'}
           </button>
@@ -258,7 +266,7 @@ export function CadImportView({
             <button
               type="button"
               onClick={() => onNavigate('workspace')}
-              className="px-3 py-1.5 rounded bg-emerald-600 text-white font-medium hover:bg-emerald-500 transition-colors"
+              className="px-3 py-1.5 rounded-[6px] bg-[#36B37E] text-[#071A19] font-semibold hover:opacity-90 transition-colors"
             >
               Inspect in 3D Viewport
             </button>
@@ -276,8 +284,8 @@ export function CadImportView({
       {/* Parsed Geometry Report */}
       {lastSummary ? (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-[#12161F] border border-[#242B38] rounded-lg p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#242B38] pb-3">
+          <div className="lg:col-span-2 bg-[#1B222A] border border-[#303B47] rounded-lg p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#303B47] pb-3">
               <div className="flex items-center gap-2">
                 <Box className="w-4 h-4 text-cyan-400" />
                 <h3 className="text-sm font-semibold text-slate-100">
@@ -293,11 +301,19 @@ export function CadImportView({
               <div>
                 <div className="text-slate-400">Data Classification</div>
                 <div className="font-semibold text-slate-100 mt-1">
-                  {lastSummary.hasParametricPmi
-                    ? 'CAD + Partial PMI'
-                    : lastSummary.format === 'STEP'
-                      ? 'STEP Part 21 Envelope'
-                      : 'Tessellated Mesh Only'}
+                  {lastSummary.geometryType === 'step_brep'
+                    ? `STEP B-Rep Solid Mesh${
+                        typeof lastSummary.brepValid === 'boolean'
+                          ? lastSummary.brepValid
+                            ? ' · Valid'
+                            : ' · Topology Warning'
+                          : ''
+                      }`
+                    : lastSummary.hasParametricPmi
+                      ? 'CAD + Partial PMI'
+                      : lastSummary.format === 'STEP'
+                        ? 'STEP Part 21 Envelope'
+                        : 'Tessellated Mesh Only'}
                 </div>
               </div>
               <div>
@@ -322,39 +338,88 @@ export function CadImportView({
               </div>
             </div>
 
-            {typeof lastSummary.volume === 'number' && (
-              <div className="grid grid-cols-2 gap-4 pt-2 border-t border-[#1D2430] text-xs">
-                <div>
-                  <span className="text-slate-400">Mesh Surface Area: </span>
-                  <span className="font-mono-tabular text-slate-200">
-                    {(lastSummary.surfaceArea ?? 0).toFixed(2)} unit²
-                  </span>
+            {(typeof lastSummary.volume === 'number' ||
+              typeof lastSummary.faceCount === 'number' ||
+              typeof lastSummary.linearDeflectionUsed === 'number') && (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2 border-t border-[#222B35] text-xs">
+                {typeof lastSummary.surfaceArea === 'number' && (
+                  <div>
+                    <span className="text-slate-400">
+                      {lastSummary.geometryType === 'step_brep' ? 'B-Rep Surface Area: ' : 'Mesh Surface Area: '}
+                    </span>
+                    <span className="font-mono-tabular text-slate-200">
+                      {lastSummary.surfaceArea.toFixed(2)} unit²
+                    </span>
+                  </div>
+                )}
+                {typeof lastSummary.volume === 'number' && (
+                  <div>
+                    <span className="text-slate-400">
+                      {lastSummary.geometryType === 'step_brep' ? 'B-Rep Volume: ' : 'Signed Mesh Volume: '}
+                    </span>
+                    <span className="font-mono-tabular text-slate-200">
+                      {lastSummary.volume.toFixed(2)} unit³
+                    </span>
+                  </div>
+                )}
+                {typeof lastSummary.faceCount === 'number' && (
+                  <div>
+                    <span className="text-slate-400">B-Rep Faces: </span>
+                    <span className="font-mono-tabular text-slate-200">
+                      {lastSummary.faceCount.toLocaleString()}
+                    </span>
+                  </div>
+                )}
+                {typeof lastSummary.linearDeflectionUsed === 'number' && (
+                  <div>
+                    <span className="text-slate-400">Deflection: </span>
+                    <span className="font-mono-tabular text-slate-200">
+                      {lastSummary.linearDeflectionUsed.toFixed(3)} mm
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {lastSummary.stepMetadata && lastSummary.stepMetadata.assemblyLinks.length > 0 && (
+              <div className="pt-2 border-t border-[#222B35] text-xs">
+                <div className="text-slate-400 mb-1.5">
+                  Assembly Links ({lastSummary.stepMetadata.assemblyLinks.length})
                 </div>
-                <div>
-                  <span className="text-slate-400">Signed Mesh Volume: </span>
-                  <span className="font-mono-tabular text-slate-200">
-                    {lastSummary.volume.toFixed(2)} unit³
-                  </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {lastSummary.stepMetadata.assemblyLinks.slice(0, 12).map((link, i) => (
+                    <span
+                      key={i}
+                      className="px-2 py-0.5 rounded bg-[#151A20] border border-[#303B47] font-mono-tabular text-[11px] text-slate-300"
+                    >
+                      {link.parent} → {link.child}
+                    </span>
+                  ))}
+                  {lastSummary.stepMetadata.assemblyLinks.length > 12 && (
+                    <span className="text-[11px] text-slate-500 self-center">
+                      +{lastSummary.stepMetadata.assemblyLinks.length - 12} more
+                    </span>
+                  )}
                 </div>
               </div>
             )}
 
             {/* Component Tree Extracted */}
-            <div className="pt-3 border-t border-[#242B38]">
+            <div className="pt-3 border-t border-[#303B47]">
               <h4 className="text-xs font-semibold text-slate-300 mb-2">
                 Detected Components ({lastSummary.components.length})
               </h4>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#242B38] text-slate-400">
+                    <tr className="border-b border-[#303B47] text-slate-400">
                       <th className="py-1.5 pr-3">Component</th>
                       <th className="py-1.5 pr-3 text-right">Triangles</th>
                       <th className="py-1.5 pr-3 text-right">Vertices</th>
                       <th className="py-1.5 text-right">Bounds (X × Y × Z)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1C222E]">
+                  <tbody className="divide-y divide-[#222B35]">
                     {lastSummary.components.map((c, i) => (
                       <tr key={i}>
                         <td className="py-1.5 pr-3 text-slate-200 font-medium">{c.name}</td>
@@ -377,7 +442,7 @@ export function CadImportView({
           </div>
 
           {/* Engineering Honesty & Manual Dimension Workflow */}
-          <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5 space-y-4">
+          <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5 space-y-4">
             <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
               <FileCode2 className="w-4 h-4 text-amber-400" />
               <h3>CAD Data Fidelity Notice</h3>
@@ -387,7 +452,7 @@ export function CadImportView({
               {lastSummary.warnings.map((w, i) => (
                 <div
                   key={i}
-                  className="p-2.5 rounded bg-[#0F131B] border border-[#242B38] flex items-start gap-2"
+                  className="p-2.5 rounded bg-[#151A20] border border-[#303B47] flex items-start gap-2"
                 >
                   <Info className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
                   <span>{w}</span>
@@ -395,7 +460,7 @@ export function CadImportView({
               ))}
             </div>
 
-            <div className="pt-3 border-t border-[#242B38] space-y-2">
+            <div className="pt-3 border-t border-[#303B47] space-y-2">
               <div className="text-xs font-medium text-slate-200">
                 Next Step: Manual Tolerance Definition
               </div>
@@ -405,7 +470,7 @@ export function CadImportView({
               <button
                 type="button"
                 onClick={() => onNavigate('tolerance_analysis')}
-                className="w-full py-2 px-3 rounded bg-cyan-600 text-white text-xs font-semibold hover:bg-cyan-500 transition-colors inline-flex items-center justify-center gap-1.5"
+                className="w-full py-2 px-3 rounded-[6px] bg-[#00B8A9] text-[#071A19] text-xs font-semibold hover:bg-[#00A697] transition-colors inline-flex items-center justify-center gap-1.5"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Define Component Tolerances</span>
@@ -414,7 +479,7 @@ export function CadImportView({
           </div>
         </div>
       ) : (
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5 text-xs text-slate-400 flex items-center gap-3">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5 text-xs text-slate-400 flex items-center gap-3">
           <Info className="w-4 h-4 text-cyan-400 shrink-0" />
           <span>
             No external CAD file has been imported into this project yet. Upload a .STEP, .STL, or .OBJ file above or test with the sample geometry buttons.

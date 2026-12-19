@@ -96,7 +96,7 @@ export function NewProjectView({
 
   return (
     <div className="p-6 space-y-6 max-w-[1280px] mx-auto">
-      <div className="border-b border-[#242B38] pb-4">
+      <div className="border-b border-[#303B47] pb-4">
         <h1 className="font-display text-2xl font-semibold text-slate-100">
           Project Management &amp; New Study
         </h1>
@@ -109,7 +109,7 @@ export function NewProjectView({
         {/* Create Blank Project Form */}
         <form
           onSubmit={handleSubmit}
-          className="bg-[#12161F] border border-[#242B38] rounded-lg p-5 space-y-4"
+          className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5 space-y-4"
         >
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
             <FolderPlus className="w-4 h-4 text-cyan-400" />
@@ -132,7 +132,7 @@ export function NewProjectView({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g., Hydraulic Valve Spool Axial Stack"
-              className="w-full px-3 py-2 text-sm rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+              className="w-full px-3 py-2 text-sm rounded bg-[#111418] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
             />
           </div>
 
@@ -146,7 +146,7 @@ export function NewProjectView({
                 type="text"
                 value={assemblyCode}
                 onChange={(e) => setAssemblyCode(e.target.value)}
-                className="w-full px-3 py-2 text-sm font-mono-tabular rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+                className="w-full px-3 py-2 text-sm font-mono-tabular rounded bg-[#111418] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
               />
             </div>
 
@@ -159,7 +159,7 @@ export function NewProjectView({
                 type="text"
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
-                className="w-full px-3 py-2 text-sm rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+                className="w-full px-3 py-2 text-sm rounded bg-[#111418] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
               />
             </div>
           </div>
@@ -173,7 +173,7 @@ export function NewProjectView({
                 id="new-proj-unit"
                 value={unit}
                 onChange={(e) => setUnit(e.target.value as LengthUnit)}
-                className="w-full px-3 py-2 text-sm rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+                className="w-full px-3 py-2 text-sm rounded bg-[#111418] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
               >
                 <option value="mm">Millimetres (mm)</option>
                 <option value="cm">Centimetres (cm)</option>
@@ -189,7 +189,7 @@ export function NewProjectView({
                 id="new-proj-sigma"
                 value={sigmaLevel}
                 onChange={(e) => setSigmaLevel(Number(e.target.value))}
-                className="w-full px-3 py-2 text-sm rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+                className="w-full px-3 py-2 text-sm rounded bg-[#111418] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
               >
                 <option value={3}>±3σ (Standard Industrial)</option>
                 <option value={4}>±4σ (High Precision)</option>
@@ -208,20 +208,20 @@ export function NewProjectView({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe the functional gap, fit requirements, and assembly datums..."
-              className="w-full px-3 py-2 text-sm rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100 focus:outline-none focus:border-cyan-500"
+              className="w-full px-3 py-2 text-sm rounded bg-[#111418] border border-[#303B47] text-slate-100 focus:outline-none focus:border-cyan-500"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full py-2.5 px-4 text-xs font-semibold rounded bg-cyan-600 text-white hover:bg-cyan-500 transition-colors"
+            className="w-full py-2.5 px-4 text-xs font-semibold rounded bg-[#00B8A9] text-[#071A19] hover:bg-[#00A697] transition-colors"
           >
             Create &amp; Open Project
           </button>
         </form>
 
         {/* Sample Engineering Templates */}
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5 space-y-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5 space-y-4">
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
             <Layers className="w-4 h-4 text-cyan-400" />
             <h2>Verified Sample Engineering Assemblies</h2>
@@ -234,7 +234,7 @@ export function NewProjectView({
             {SAMPLE_PROJECTS.map((sample) => (
               <div
                 key={sample.id}
-                className="p-3.5 rounded border border-[#242B38] bg-[#0F131B] flex flex-col gap-2"
+                className="p-3.5 rounded border border-[#303B47] bg-[#151A20] flex flex-col gap-2"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -248,7 +248,7 @@ export function NewProjectView({
                     <button
                       type="button"
                       onClick={() => onLoadProject(sample)}
-                      className="px-3 py-1.5 text-xs font-medium rounded border border-[#2D3748] text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors whitespace-nowrap"
+                      className="px-3 py-1.5 text-xs font-medium rounded border border-[#303B47] text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors whitespace-nowrap"
                     >
                       Open Sample
                     </button>
@@ -269,14 +269,14 @@ export function NewProjectView({
       </div>
 
       {/* Saved SQLite Projects Table */}
-      <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5">
+      <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5">
         <h2 className="text-sm font-semibold text-slate-100 mb-3">
           Saved Projects in Local SQLite Repository ({savedProjects.length})
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#242B38] text-slate-400">
+              <tr className="border-b border-[#303B47] text-slate-400">
                 <th className="py-2.5 pr-4 font-medium">Project Name</th>
                 <th className="py-2.5 pr-4 font-medium">Code</th>
                 <th className="py-2.5 pr-4 font-medium">Origin</th>
@@ -286,11 +286,11 @@ export function NewProjectView({
                 <th className="py-2.5 text-right font-medium">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1C222E]">
+            <tbody className="divide-y divide-[#222B35]">
               {savedProjects.map((proj) => {
                 const isActive = proj.id === activeProjectId;
                 return (
-                  <tr key={proj.id} className="hover:bg-[#161B26]">
+                  <tr key={proj.id} className="hover:bg-[#1B222A]">
                     <td className="py-2.5 pr-4 font-medium text-slate-200">{proj.name}</td>
                     <td className="py-2.5 pr-4 font-mono-tabular text-slate-400">
                       {proj.assemblyCode}

@@ -1,20 +1,127 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  /* Map Tailwind semantic accents to TOLERANCE X Graphite + Teal palette */
+  --color-cyan-200: #99e5df;
+  --color-cyan-300: #4fd1c5;
+  --color-cyan-400: #00b8a9;
+  --color-cyan-500: #00b8a9;
+  --color-cyan-600: #00a697;
+  --color-cyan-700: #008c80;
+  --color-cyan-950: #123b3a;
+
+  --color-emerald-200: #a7e4c9;
+  --color-emerald-300: #6cd0a4;
+  --color-emerald-400: #36b37e;
+  --color-emerald-500: #36b37e;
+  --color-emerald-600: #2b9468;
+
+  --color-amber-200: #f6dca6;
+  --color-amber-300: #f0c26b;
+  --color-amber-400: #e5a63b;
+  --color-amber-500: #e5a63b;
+
+  --color-rose-200: #f4b6b6;
+  --color-rose-300: #ea8383;
+  --color-rose-400: #e05252;
+  --color-rose-500: #e05252;
+}
+
 @layer base {
   :root {
-    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    color-scheme: dark;
+
+    --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* TOLERANCE X — Graphite + Teal Theme Tokens */
+    --bg-primary: #111418;
+    --bg-secondary: #151a20;
+    --bg-panel: #1b222a;
+    --bg-elevated: #222b35;
+
+    --border-color: #303b47;
+
+    --text-primary: #e8edf2;
+    --text-secondary: #9aa7b4;
+    --text-muted: #687583;
+
+    --accent-primary: #00b8a9;
+    --accent-hover: #00a697;
+    --accent-soft: #123b3a;
+
+    --success: #36b37e;
+    --warning: #e5a63b;
+    --danger: #e05252;
+
+    --radius: 6px;
   }
 
   html,
   body,
   #root {
     height: 100%;
+    margin: 0;
     font-family: var(--font-sans);
-    background-color: #0b0e14;
-    color: #e2e8f0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  input,
+  select,
+  textarea {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 1px solid var(--accent-primary);
+    border-color: var(--accent-primary);
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+  }
+}
+
+@layer components {
+  .card,
+  .panel,
+  .sidebar,
+  .topbar {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+  }
+
+  .sidebar {
+    background: var(--bg-secondary);
+  }
+
+  .sidebar a.active,
+  .nav-item.active {
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+    border-left: 3px solid var(--accent-primary);
+  }
+
+  .btn-primary {
+    background: var(--accent-primary);
+    color: #071a19;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: background 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
   }
 }
 
@@ -22,7 +129,10 @@
   font-family: var(--font-display);
 }
 
-.font-mono-tabular {
+.font-mono-tabular,
+.measurement,
+.dimension-value,
+.coordinates {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
@@ -31,21 +141,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom sleek industrial scrollbars */
+/* Custom sleek Graphite + Teal scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f131b;
+  background: var(--bg-secondary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #273041;
-  border-radius: 3px;
+  background: #3b4855;
+  border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #38465e;
+  background: var(--accent-primary);
 }

@@ -44,7 +44,7 @@ export function ProjectSettingsView({
 
   return (
     <div className="p-6 space-y-6 max-w-[1200px] mx-auto">
-      <div className="border-b border-[#242B38] pb-4">
+      <div className="border-b border-[#303B47] pb-4">
         <h1 className="font-display text-2xl font-semibold text-slate-100">
           Project &amp; System Settings
         </h1>
@@ -56,7 +56,7 @@ export function ProjectSettingsView({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <form
           onSubmit={handleApply}
-          className="bg-[#12161F] border border-[#242B38] rounded-lg p-5 space-y-4"
+          className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5 space-y-4"
         >
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
             <Settings className="w-4 h-4 text-cyan-400" />
@@ -79,7 +79,7 @@ export function ProjectSettingsView({
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100"
+              className="w-full px-3 py-2 text-sm rounded bg-[#111418] border border-[#303B47] text-slate-100"
             />
           </div>
 
@@ -93,7 +93,7 @@ export function ProjectSettingsView({
                 type="text"
                 value={assemblyCode}
                 onChange={(e) => setAssemblyCode(e.target.value)}
-                className="w-full px-3 py-2 text-sm font-mono-tabular rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100"
+                className="w-full px-3 py-2 text-sm font-mono-tabular rounded bg-[#111418] border border-[#303B47] text-slate-100"
               />
             </div>
 
@@ -106,7 +106,7 @@ export function ProjectSettingsView({
                 type="text"
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
-                className="w-full px-3 py-2 text-sm rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100"
+                className="w-full px-3 py-2 text-sm rounded bg-[#111418] border border-[#303B47] text-slate-100"
               />
             </div>
           </div>
@@ -120,7 +120,7 @@ export function ProjectSettingsView({
                 id="set-unit"
                 value={project.unit}
                 onChange={(e) => onChangeUnit(e.target.value as LengthUnit)}
-                className="w-full px-3 py-2 text-sm rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100"
+                className="w-full px-3 py-2 text-sm rounded bg-[#111418] border border-[#303B47] text-slate-100"
               >
                 <option value="mm">Millimetres (mm)</option>
                 <option value="cm">Centimetres (cm)</option>
@@ -136,7 +136,7 @@ export function ProjectSettingsView({
                 id="set-sigma"
                 value={sigmaLevel}
                 onChange={(e) => setSigmaLevel(Number(e.target.value))}
-                className="w-full px-3 py-2 text-sm rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100"
+                className="w-full px-3 py-2 text-sm rounded bg-[#111418] border border-[#303B47] text-slate-100"
               >
                 <option value={3}>±3σ</option>
                 <option value={4}>±4σ</option>
@@ -154,13 +154,13 @@ export function ProjectSettingsView({
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100"
+              className="w-full px-3 py-2 text-sm rounded bg-[#111418] border border-[#303B47] text-slate-100"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full py-2.5 px-4 text-xs font-semibold rounded bg-cyan-600 text-white hover:bg-cyan-500 transition-colors"
+            className="w-full py-2.5 px-4 text-xs font-semibold rounded bg-[#00B8A9] text-[#071A19] hover:bg-[#00A697] transition-colors"
           >
             Save Configuration
           </button>
@@ -168,21 +168,21 @@ export function ProjectSettingsView({
 
         {/* Backend & Windows 11 Architecture Info */}
         <div className="space-y-6">
-          <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5 space-y-3 text-xs">
+          <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5 space-y-3 text-xs">
             <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
               <Database className="w-4 h-4 text-cyan-400" />
               <h2>Active Computational &amp; Persistence Stack</h2>
             </div>
             <div className="space-y-2 text-slate-300">
-              <div className="flex justify-between py-1.5 border-b border-[#1D2430]">
+              <div className="flex justify-between py-1.5 border-b border-[#222B35]">
                 <span className="text-slate-400">Database Engine</span>
                 <span className="font-mono-tabular">SQLite (tolerance_x.db)</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-[#1D2430]">
+              <div className="flex justify-between py-1.5 border-b border-[#222B35]">
                 <span className="text-slate-400">Stack-Up &amp; Monte Carlo API</span>
                 <span className="font-mono-tabular text-emerald-400">Active (/api/analysis/*)</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-[#1D2430]">
+              <div className="flex justify-between py-1.5 border-b border-[#222B35]">
                 <span className="text-slate-400">STL &amp; OBJ Mesh Parsers</span>
                 <span className="font-mono-tabular text-emerald-400">Native Binary &amp; ASCII</span>
               </div>
@@ -193,7 +193,7 @@ export function ProjectSettingsView({
             </div>
           </div>
 
-          <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5 space-y-3 text-xs">
+          <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5 space-y-3 text-xs">
             <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
               <Server className="w-4 h-4 text-amber-400" />
               <h2>Optional Windows 11 Open CASCADE B-Rep Worker</h2>
@@ -201,7 +201,7 @@ export function ProjectSettingsView({
             <p className="text-slate-400 leading-relaxed">
               Full NURBS B-Rep surface tessellation for complex STEP assemblies requires Open CASCADE (<code className="text-slate-200">cadquery-ocp</code>) running locally. A FastAPI worker template is included in <code className="text-slate-200">python_backend/main.py</code>.
             </p>
-            <pre className="p-3 rounded bg-[#0B0E14] border border-[#242B38] font-mono-tabular text-[11px] text-cyan-300 overflow-x-auto">
+            <pre className="p-3 rounded bg-[#111418] border border-[#303B47] font-mono-tabular text-[11px] text-cyan-300 overflow-x-auto">
 {`pip install -r python_backend/requirements.txt
 pip install cadquery-ocp
 uvicorn python_backend.main:app --host 127.0.0.1 --port 8000`}

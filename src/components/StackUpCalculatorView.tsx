@@ -27,7 +27,7 @@ export function StackUpCalculatorView({
 
   return (
     <div className="p-6 space-y-6 max-w-[1440px] mx-auto">
-      <div className="border-b border-[#242B38] pb-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="border-b border-[#303B47] pb-4 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-semibold text-slate-100">
             Tolerance Stack-Up &amp; Clearance Calculator
@@ -38,7 +38,7 @@ export function StackUpCalculatorView({
         </div>
 
         {/* Target Specification Window */}
-        <div className="flex flex-wrap items-center gap-3 bg-[#12161F] border border-[#242B38] rounded-lg px-3.5 py-2 text-xs">
+        <div className="flex flex-wrap items-center gap-3 bg-[#1B222A] border border-[#303B47] rounded-lg px-3.5 py-2 text-xs">
           <label className="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer">
             <input
               type="checkbox"
@@ -70,7 +70,7 @@ export function StackUpCalculatorView({
                 project.specLimits.enabled,
               )
             }
-            className="w-20 px-2 py-1 rounded bg-[#0B0E14] border border-[#2D3748] font-mono-tabular text-slate-100 disabled:opacity-50"
+            className="w-20 px-2 py-1 rounded bg-[#111418] border border-[#303B47] font-mono-tabular text-slate-100 disabled:opacity-50"
           />
           <label htmlFor="spec-usl" className="text-slate-400">
             USL
@@ -88,14 +88,14 @@ export function StackUpCalculatorView({
                 project.specLimits.enabled,
               )
             }
-            className="w-20 px-2 py-1 rounded bg-[#0B0E14] border border-[#2D3748] font-mono-tabular text-slate-100 disabled:opacity-50"
+            className="w-20 px-2 py-1 rounded bg-[#111418] border border-[#303B47] font-mono-tabular text-slate-100 disabled:opacity-50"
           />
         </div>
       </div>
 
       {/* Results Comparison Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-4">
           <div className="text-xs text-slate-400">Nominal Stack Result</div>
           <div className="font-mono-tabular text-xl font-semibold text-slate-100 mt-1">
             {formatDimension(stackUp.nominalStack, unit)} {unit}
@@ -105,7 +105,7 @@ export function StackUpCalculatorView({
           </div>
         </div>
 
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-4">
           <div className="text-xs text-slate-400">Minimum Result (Worst-Case)</div>
           <div className="font-mono-tabular text-xl font-semibold text-slate-100 mt-1">
             {formatDimension(stackUp.worstCaseMin, unit)} {unit}
@@ -113,7 +113,7 @@ export function StackUpCalculatorView({
           <div className="text-xs text-slate-500 mt-1">100% deterministic lower bound</div>
         </div>
 
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-4">
           <div className="text-xs text-slate-400">Maximum Result (Worst-Case)</div>
           <div className="font-mono-tabular text-xl font-semibold text-slate-100 mt-1">
             {formatDimension(stackUp.worstCaseMax, unit)} {unit}
@@ -121,7 +121,7 @@ export function StackUpCalculatorView({
           <div className="text-xs text-slate-500 mt-1">100% deterministic upper bound</div>
         </div>
 
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-4">
           <div className="text-xs text-slate-400">Worst-Case Variation</div>
           <div className="font-mono-tabular text-xl font-semibold text-amber-300 mt-1">
             ±{formatDimension(stackUp.worstCaseVariation, unit)} {unit}
@@ -129,7 +129,7 @@ export function StackUpCalculatorView({
           <div className="text-xs text-slate-500 mt-1">Arithmetic sum of bands</div>
         </div>
 
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-4">
           <div className="text-xs text-slate-400">RSS Variation ({stackUp.sigmaLevel}σ)</div>
           <div className="font-mono-tabular text-xl font-semibold text-cyan-400 mt-1">
             ±{formatDimension(stackUp.rssVariation, unit)} {unit}
@@ -141,14 +141,14 @@ export function StackUpCalculatorView({
       </div>
 
       {/* Tolerance Chain Configuration Table */}
-      <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5">
+      <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5">
         <h2 className="text-sm font-semibold text-slate-100 mb-3">
           Signed Tolerance Chain Builder
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#242B38] text-slate-400">
+              <tr className="border-b border-[#303B47] text-slate-400">
                 <th className="py-2 pr-3 font-medium">Include</th>
                 <th className="py-2 pr-3 font-medium">Component / Feature</th>
                 <th className="py-2 pr-3 font-medium">Direction</th>
@@ -158,7 +158,7 @@ export function StackUpCalculatorView({
                 <th className="py-2 text-right font-medium">RSS Variance %</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1C222E]">
+            <tbody className="divide-y divide-[#222B35]">
               {project.dimensions.map((dim) => {
                 const contrib = stackUp.contributions.find((c) => c.dimensionId === dim.id);
                 return (
@@ -212,7 +212,7 @@ export function StackUpCalculatorView({
                             onUpdateDimension({ ...dim, sensitivity: val });
                           }
                         }}
-                        className="w-16 px-2 py-1 text-right font-mono-tabular rounded bg-[#0B0E14] border border-[#2D3748] text-slate-100"
+                        className="w-16 px-2 py-1 text-right font-mono-tabular rounded bg-[#111418] border border-[#303B47] text-slate-100"
                       />
                     </td>
                     <td className="py-2.5 pr-3 text-right font-mono-tabular text-slate-200">
@@ -236,7 +236,7 @@ export function StackUpCalculatorView({
 
       {/* Clearance Fit Analyzer & Step-by-Step Mathematical Derivation */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5 space-y-4">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-slate-100">
               Hole–Shaft Clearance &amp; Fit Analysis
@@ -263,7 +263,7 @@ export function StackUpCalculatorView({
 
           {clearanceFit.available ? (
             <div className="space-y-3 text-xs">
-              <div className="grid grid-cols-3 gap-3 p-3 rounded bg-[#0F131B] border border-[#242B38]">
+              <div className="grid grid-cols-3 gap-3 p-3 rounded bg-[#151A20] border border-[#303B47]">
                 <div>
                   <div className="text-slate-400">Nominal Clearance</div>
                   <div className="font-mono-tabular text-base font-semibold text-slate-100 mt-0.5">
@@ -288,7 +288,7 @@ export function StackUpCalculatorView({
                 {clearanceFit.steps.map((s) => (
                   <div
                     key={s.stepNumber}
-                    className="p-2.5 rounded bg-[#0B0E14] border border-[#1E2634] space-y-1"
+                    className="p-2.5 rounded bg-[#111418] border border-[#222B35] space-y-1"
                   >
                     <div className="flex justify-between font-medium text-slate-200">
                       <span>
@@ -304,7 +304,7 @@ export function StackUpCalculatorView({
               </div>
             </div>
           ) : (
-            <div className="p-4 rounded border border-dashed border-[#242B38] text-xs text-slate-400">
+            <div className="p-4 rounded border border-dashed border-[#303B47] text-xs text-slate-400">
               Assign one dimension as <span className="text-slate-200 font-medium">Hole</span> and one as{' '}
               <span className="text-slate-200 font-medium">Shaft</span> in Tolerance Analysis to run Clearance / Transition / Interference classification.
             </div>
@@ -312,7 +312,7 @@ export function StackUpCalculatorView({
         </div>
 
         {/* Step-by-Step Stack-Up Mathematical Derivation */}
-        <div className="bg-[#12161F] border border-[#242B38] rounded-lg p-5 space-y-3">
+        <div className="bg-[#1B222A] border border-[#303B47] rounded-lg p-5 space-y-3">
           <div className="flex items-center gap-2">
             <Calculator className="w-4 h-4 text-cyan-400" />
             <h2 className="text-sm font-semibold text-slate-100">
@@ -324,7 +324,7 @@ export function StackUpCalculatorView({
             {stackUp.steps.map((step) => (
               <div
                 key={step.stepNumber}
-                className="p-3 rounded bg-[#0B0E14] border border-[#1E2634] space-y-1"
+                className="p-3 rounded bg-[#111418] border border-[#222B35] space-y-1"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-semibold text-slate-200">

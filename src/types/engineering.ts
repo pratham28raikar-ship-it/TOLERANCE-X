@@ -10,6 +10,7 @@ export type GeometrySourceType =
   | 'parametric_sample'
   | 'stl_mesh'
   | 'obj_mesh'
+  | 'step_brep'
   | 'step_brep_partial';
 
 export type NavSection =
@@ -208,6 +209,9 @@ export interface CadImportSummary {
   unitDetected: string;
   vertexCount: number;
   triangleCount: number;
+  faceCount?: number;
+  brepValid?: boolean;
+  linearDeflectionUsed?: number;
   boundingBoxMin: Vector3Tuple;
   boundingBoxMax: Vector3Tuple;
   boundingSize: Vector3Tuple;

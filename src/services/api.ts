@@ -99,6 +99,15 @@ function arrayBufferToBase64(buffer: ArrayBuffer): string {
   return btoa(binary);
 }
 
+export class ApiError extends Error {
+  status?: number;
+  constructor(message: string, status?: number) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+  }
+}
+
 export async function importCadFileToServer(
   filename: string,
   buffer: ArrayBuffer,
@@ -112,7 +121,11 @@ export async function importCadFileToServer(
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({ error: 'CAD import failed' }));
-    throw new Error(err.error || 'CAD import failed');
+    const message =
+      (typeof err.error === 'string' && err.error) ||
+      (typeof err.detail === 'string' && err.detail) ||
+      'CAD import failed';
+    throw new ApiError(message, res.status);
   }
   return res.json();
 }

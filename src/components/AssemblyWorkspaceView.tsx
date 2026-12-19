@@ -42,8 +42,8 @@ export function AssemblyWorkspaceView({
   return (
     <div className="h-full flex flex-col lg:flex-row gap-4 p-4 min-h-[640px]">
       {/* Left Panel: Component Tree & Assembly Metadata */}
-      <aside className="w-full lg:w-72 shrink-0 bg-[#12161F] border border-[#242B38] rounded-lg flex flex-col overflow-hidden">
-        <div className="px-4 py-3 border-b border-[#242B38]">
+      <aside className="w-full lg:w-72 shrink-0 bg-[#1B222A] border border-[#303B47] rounded-lg flex flex-col overflow-hidden">
+        <div className="px-4 py-3 border-b border-[#303B47]">
           <div className="text-xs font-semibold text-slate-200">Component Tree</div>
           <div className="text-[11px] text-slate-400 mt-0.5">
             {project.assemblyCode} · {project.components.length} parts
@@ -86,7 +86,7 @@ export function AssemblyWorkspaceView({
           })}
         </div>
 
-        <div className="p-3 border-t border-[#242B38] bg-[#0F131B] space-y-1.5 text-xs">
+        <div className="p-3 border-t border-[#303B47] bg-[#151A20] space-y-1.5 text-xs">
           <div className="flex justify-between">
             <span className="text-slate-400">Nominal Stack</span>
             <span className="font-mono-tabular text-slate-100">
@@ -124,8 +124,8 @@ export function AssemblyWorkspaceView({
       </div>
 
       {/* Right Panel: Selected Component Properties & Dimensional Tolerances */}
-      <aside className="w-full lg:w-80 shrink-0 bg-[#12161F] border border-[#242B38] rounded-lg flex flex-col overflow-hidden">
-        <div className="px-4 py-3 border-b border-[#242B38] flex items-center justify-between">
+      <aside className="w-full lg:w-80 shrink-0 bg-[#1B222A] border border-[#303B47] rounded-lg flex flex-col overflow-hidden">
+        <div className="px-4 py-3 border-b border-[#303B47] flex items-center justify-between">
           <div>
             <div className="text-xs font-semibold text-slate-200">Component Inspector</div>
             <div className="text-[11px] text-slate-400 mt-0.5">Properties &amp; Assigned Tolerances</div>
@@ -137,7 +137,7 @@ export function AssemblyWorkspaceView({
           <div className="flex-1 overflow-y-auto p-4 space-y-5 text-xs">
             <div className="space-y-2">
               <div className="text-sm font-semibold text-slate-100">{selectedComponent.name}</div>
-              <div className="grid grid-cols-2 gap-y-2 gap-x-3 pt-2 border-t border-[#1D2430]">
+              <div className="grid grid-cols-2 gap-y-2 gap-x-3 pt-2 border-t border-[#222B35]">
                 <span className="text-slate-400">Part Number</span>
                 <span className="font-mono-tabular text-slate-200 text-right">
                   {selectedComponent.partNumber}
@@ -153,7 +153,7 @@ export function AssemblyWorkspaceView({
               </div>
 
               {selectedComponent.geometryMeta && (
-                <div className="p-2.5 rounded bg-[#0F131B] border border-[#242B38] space-y-1 text-[11px]">
+                <div className="p-2.5 rounded bg-[#151A20] border border-[#303B47] space-y-1 text-[11px]">
                   <div className="flex justify-between">
                     <span className="text-slate-400">Mesh Triangles</span>
                     <span className="font-mono-tabular text-slate-200">
@@ -177,7 +177,7 @@ export function AssemblyWorkspaceView({
               )}
             </div>
 
-            <div className="border-t border-[#242B38] pt-4 space-y-3">
+            <div className="border-t border-[#303B47] pt-4 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-slate-200">
                   Dimensional Tolerances ({selectedDims.length})
@@ -193,7 +193,7 @@ export function AssemblyWorkspaceView({
               </div>
 
               {selectedDims.length === 0 ? (
-                <div className="p-3 rounded border border-dashed border-[#242B38] text-slate-400">
+                <div className="p-3 rounded border border-dashed border-[#303B47] text-slate-400">
                   No tolerance features assigned to this component yet.
                 </div>
               ) : (
@@ -203,7 +203,7 @@ export function AssemblyWorkspaceView({
                     return (
                       <div
                         key={dim.id}
-                        className="p-2.5 rounded bg-[#0F131B] border border-[#242B38] space-y-1"
+                        className="p-2.5 rounded bg-[#151A20] border border-[#303B47] space-y-1"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-medium text-slate-200 truncate">

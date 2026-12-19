@@ -33,7 +33,7 @@ export function MonteCarloHistogramChart({
 }) {
   if (!result.histogram.length) {
     return (
-      <div className="h-64 flex items-center justify-center text-xs text-slate-400 border border-dashed border-[#242B38] rounded">
+      <div className="h-64 flex items-center justify-center text-xs text-slate-400 border border-dashed border-[#303B47] rounded">
         Run a Monte Carlo simulation to generate the distribution histogram.
       </div>
     );
@@ -53,7 +53,7 @@ export function MonteCarloHistogramChart({
     <div className="h-72 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={data} margin={{ top: 12, right: 18, left: 0, bottom: 8 }}>
-          <CartesianGrid stroke="#1E2634" strokeDasharray="3 3" vertical={false} />
+          <CartesianGrid stroke="#222B35" strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="label"
             stroke="#64748B"
@@ -68,8 +68,8 @@ export function MonteCarloHistogramChart({
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#12161F',
-              borderColor: '#2D3748',
+              backgroundColor: '#1B222A',
+              borderColor: '#303B47',
               borderRadius: '6px',
               fontSize: '12px',
               color: '#E2E8F0',
@@ -85,13 +85,13 @@ export function MonteCarloHistogramChart({
           {specLimits.enabled && (
             <ReferenceLine
               x={formatDimension(specLimits.lowerSpecLimit, unit)}
-              stroke="#F59E0B"
+              stroke="#E5A63B"
               strokeDasharray="4 4"
             />
           )}
           <Bar dataKey="frequencyPct" radius={[2, 2, 0, 0]}>
             {data.map((entry, idx) => (
-              <Cell key={idx} fill={entry.withinSpec ? '#06B6D4' : '#EF4444'} fillOpacity={0.85} />
+              <Cell key={idx} fill={entry.withinSpec ? '#00B8A9' : '#E05252'} fillOpacity={0.85} />
             ))}
           </Bar>
           <Line
@@ -114,7 +114,7 @@ export function ComponentContributionChart({
 }) {
   if (!contributions.length) {
     return (
-      <div className="h-56 flex items-center justify-center text-xs text-slate-400 border border-dashed border-[#242B38] rounded">
+      <div className="h-56 flex items-center justify-center text-xs text-slate-400 border border-dashed border-[#303B47] rounded">
         Assign at least one dimension to the tolerance chain to view contribution percentages.
       </div>
     );
@@ -134,7 +134,7 @@ export function ComponentContributionChart({
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} layout="vertical" margin={{ top: 8, right: 20, left: 6, bottom: 8 }}>
-          <CartesianGrid stroke="#1E2634" strokeDasharray="3 3" horizontal={false} />
+          <CartesianGrid stroke="#222B35" strokeDasharray="3 3" horizontal={false} />
           <XAxis
             type="number"
             domain={[0, 100]}
@@ -151,8 +151,8 @@ export function ComponentContributionChart({
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#12161F',
-              borderColor: '#2D3748',
+              backgroundColor: '#1B222A',
+              borderColor: '#303B47',
               borderRadius: '6px',
               fontSize: '12px',
               color: '#E2E8F0',
@@ -162,7 +162,7 @@ export function ComponentContributionChart({
               name === 'rssShare' ? 'RSS Variance Share' : 'Worst-Case Band Share',
             ]}
           />
-          <Bar dataKey="rssShare" fill="#06B6D4" radius={[0, 2, 2, 0]} barSize={12} />
+          <Bar dataKey="rssShare" fill="#00B8A9" radius={[0, 2, 2, 0]} barSize={12} />
           <Bar dataKey="wcShare" fill="#3B82F6" radius={[0, 2, 2, 0]} barSize={12} />
         </BarChart>
       </ResponsiveContainer>
@@ -179,7 +179,7 @@ export function NominalVsVariationChart({
 }) {
   if (!dimensions.length) {
     return (
-      <div className="h-56 flex items-center justify-center text-xs text-slate-400 border border-dashed border-[#242B38] rounded">
+      <div className="h-56 flex items-center justify-center text-xs text-slate-400 border border-dashed border-[#303B47] rounded">
         No dimensions defined yet.
       </div>
     );
@@ -199,13 +199,13 @@ export function NominalVsVariationChart({
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 10, right: 16, left: 0, bottom: 8 }}>
-          <CartesianGrid stroke="#1E2634" strokeDasharray="3 3" vertical={false} />
+          <CartesianGrid stroke="#222B35" strokeDasharray="3 3" vertical={false} />
           <XAxis dataKey="name" stroke="#64748B" tick={{ fill: '#94A3B8', fontSize: 11 }} />
           <YAxis stroke="#64748B" tick={{ fill: '#94A3B8', fontSize: 11 }} width={46} />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#12161F',
-              borderColor: '#2D3748',
+              backgroundColor: '#1B222A',
+              borderColor: '#303B47',
               borderRadius: '6px',
               fontSize: '12px',
               color: '#E2E8F0',

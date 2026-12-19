@@ -293,15 +293,15 @@ export default function App() {
   }, [project.dimensions, project.specLimits, stackUp, clearanceFit]);
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#0B0E14] text-slate-200 overflow-hidden">
+    <div className="h-screen w-screen flex flex-col bg-[#111418] text-slate-200 overflow-hidden">
       {/* Top Engineering Navigation Bar */}
-      <header className="h-13 shrink-0 bg-[#10141C] border-b border-[#242B38] px-4 flex items-center justify-between gap-4 z-30">
+      <header className="h-13 shrink-0 bg-[#151A20] border-b border-[#303B47] px-4 flex items-center justify-between gap-4 z-30">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label="Toggle navigation sidebar"
-            className="lg:hidden p-1.5 rounded text-slate-300 hover:bg-[#1C222E]"
+            className="lg:hidden p-1.5 rounded text-slate-300 hover:bg-[#222B35]"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -329,7 +329,7 @@ export default function App() {
               const found = savedProjects.find((p) => p.id === e.target.value);
               if (found) handleLoadProject(found);
             }}
-            className="hidden sm:block max-w-[300px] truncate bg-[#0B0E14] border border-[#242B38] rounded px-2.5 py-1 text-xs font-medium text-slate-200 focus:outline-none focus:border-cyan-500"
+            className="hidden sm:block max-w-[300px] truncate bg-[#111418] border border-[#303B47] rounded px-2.5 py-1 text-xs font-medium text-slate-200 focus:outline-none focus:border-cyan-500"
           >
             {savedProjects.map((p) => (
               <option key={p.id} value={p.id}>
@@ -341,14 +341,14 @@ export default function App() {
 
         <div className="flex items-center gap-2 shrink-0">
           {/* Undo / Redo */}
-          <div className="hidden md:flex items-center gap-1 pr-2 border-r border-[#242B38]">
+          <div className="hidden md:flex items-center gap-1 pr-2 border-r border-[#303B47]">
             <button
               type="button"
               onClick={() => setHistory((h) => undoHistory(h))}
               disabled={history.past.length === 0}
               aria-label="Undo last edit"
               title="Undo"
-              className="p-1.5 rounded text-slate-300 hover:bg-[#1C222E] disabled:opacity-35 transition-colors"
+              className="p-1.5 rounded text-slate-300 hover:bg-[#222B35] disabled:opacity-35 transition-colors"
             >
               <Undo2 className="w-4 h-4" />
             </button>
@@ -358,7 +358,7 @@ export default function App() {
               disabled={history.future.length === 0}
               aria-label="Redo last edit"
               title="Redo"
-              className="p-1.5 rounded text-slate-300 hover:bg-[#1C222E] disabled:opacity-35 transition-colors"
+              className="p-1.5 rounded text-slate-300 hover:bg-[#222B35] disabled:opacity-35 transition-colors"
             >
               <Redo2 className="w-4 h-4" />
             </button>
@@ -376,7 +376,7 @@ export default function App() {
             type="button"
             onClick={handleSaveProject}
             disabled={isSaving}
-            className="px-3 py-1.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            className="px-3 py-1.5 rounded bg-[#00B8A9] hover:bg-[#00A697] text-[#071A19] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{saveNotice ? saveNotice : isSaving ? 'Saving…' : 'Save Project'}</span>
@@ -386,7 +386,7 @@ export default function App() {
             type="button"
             onClick={() => setActiveNav('settings')}
             aria-label="Project Settings"
-            className="p-1.5 rounded border border-[#242B38] text-slate-300 hover:text-cyan-300 hover:border-cyan-500/40 transition-colors"
+            className="p-1.5 rounded border border-[#303B47] text-slate-300 hover:text-cyan-300 hover:border-cyan-500/40 transition-colors"
           >
             <Settings className="w-4 h-4" />
           </button>
@@ -400,7 +400,7 @@ export default function App() {
           aria-label="Primary Engineering Navigation"
           className={`${
             mobileMenuOpen ? 'fixed inset-y-13 left-0 z-40 block' : 'hidden'
-          } lg:block w-60 shrink-0 bg-[#10141C] border-r border-[#242B38] flex flex-col justify-between overflow-y-auto`}
+          } lg:block w-60 shrink-0 bg-[#151A20] border-r border-[#303B47] flex flex-col justify-between overflow-y-auto`}
         >
           <div className="p-3 space-y-1">
             {NAV_ITEMS.map((item) => {
@@ -414,10 +414,10 @@ export default function App() {
                     setActiveNav(item.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-[6px] text-xs font-medium transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'
-                      : 'text-slate-300 hover:bg-[#181E29] hover:text-slate-100 border border-transparent'
+                      ? 'bg-[#123B3A] text-[#00B8A9] border-l-[3px] border-l-[#00B8A9]'
+                      : 'text-[#9AA7B4] hover:bg-[#222B35] hover:text-[#E8EDF2] border-l-[3px] border-l-transparent'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -428,7 +428,7 @@ export default function App() {
           </div>
 
           {/* Quick Live Telemetry Summary in Sidebar Footer */}
-          <div className="p-3 m-3 rounded bg-[#0B0E14] border border-[#242B38] space-y-2 text-[11px]">
+          <div className="p-3 m-3 rounded bg-[#111418] border border-[#303B47] space-y-2 text-[11px]">
             <div className="flex items-center gap-1.5 font-semibold text-slate-300">
               <BarChart3 className="w-3.5 h-3.5 text-cyan-400" />
               <span>Active Chain Readout</span>
@@ -455,7 +455,7 @@ export default function App() {
         </nav>
 
         {/* Scrollable Active Workspace */}
-        <main className="flex-1 min-w-0 overflow-y-auto bg-[#0B0E14]">
+        <main className="flex-1 min-w-0 overflow-y-auto bg-[#111418]">
           {activeNav === 'dashboard' && (
             <DashboardView
               project={project}
